@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITU Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="authContainer" class="auth-container">
+        <div class="auth-box">
+            <h1>ITU Student Portal</h1>
+            <p class="subtitle">Your learning space</p>
+
+            <div id="loginForm">
+                <h2>Login</h2>
+
+                <form id="login">
+                    <input type="email" id="loginEmail" placeholder="Email address" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+
+                <p>Don't have an account?
+                    <a href="#" id="showRegister">Register</a>
+                </p>
+            </div>
+
+            <div id="registerForm" class="hidden">
+                <h2>Create Account</h2>
+
+                <form id="register">
+                    <input type="text" id="registerName" placeholder="Full name" required>
+                    <input type="email" id="registerEmail" placeholder="Email address" required>
+                    <input type="password" id="registerPassword" placeholder="Password (minimum 6 characters)" required minlength="6">
+                    <button type="submit">Register</button>
+                </form>
+
+                <p>Already have an account?
+                    <a href="#" id="showLogin">Login</a>
+                </p>
+            </div>
+
+            <p id="authMessage" class="message"></p>
+        </div>
+    </div>
+
+    <div id="appContainer" class="hidden">
+
+        <header>
+            <div class="header-content">
+                <h2>ITU Student Portal</h2>
+                <div class="user-info">
+                    <span id="welcomeName"></span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+            <button class="nav-btn" data-section="courses">Courses</button>
+            <button class="nav-btn" data-section="assignments">Assignments</button>
+            <button class="nav-btn" data-section="profile">Profile</button>
+        </nav>
+
+        <main>
+
+            <section id="dashboard" class="section">
+                <h1>Dashboard</h1>
+                <p class="subtitle">Welcome to your learning dashboard.</p>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <h2 id="courseCount">0</h2>
+                        <p>Available Courses</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="pendingCount">0</h2>
+                        <p>Pending Assignments</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h2 id="completedCount">0</h2>
+                        <p>Completed Assignments</p>
+                    </div>
+                </div>
+
+                <h2>My Courses</h2>
+                <div id="dashboardCourses" class="course-grid"></div>
+
+                <h2>Upcoming Assignments</h2>
+                <div id="dashboardAssignments"></div>
+            </section>
+
+            <section id="courses" class="section hidden">
+                <div class="section-heading">
+                    <div>
+                        <h1>Courses</h1>
+                        <p class="subtitle">Explore available ITU courses.</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <h2>Add a Course</h2>
+
+                    <form id="courseForm">
+                        <input type="text" id="courseName" placeholder="Course name" required>
+                        <input type="text" id="courseCode" placeholder="Course code" required>
+                        <input type="text" id="instructorName" placeholder="Instructor name" required>
+                        <textarea id="courseDescription" placeholder="Course description" required></textarea>
+                        <button type="submit">Add Course</button>
+                    </form>
+                </div>
+
+                <h2>Available Courses</h2>
+                <div id="courseList" class="course-grid"></div>
+
+                <div id="courseDetails" class="details-card hidden"></div>
+            </section>
+
+            <section id="assignments" class="section hidden">
+                <h1>Assignments</h1>
+                <p class="subtitle">Manage and track your assignments.</p>
+
+                <div class="form-card">
+                    <h2>Create an Assignment</h2>
+
+                    <form id="assignmentForm">
+                        <input type="text" id="assignmentTitle" placeholder="Assignment title" required>
+
+                        <select id="assignmentCourse" required>
+                            <option value="">Select a course</option>
+                        </select>
+
+                        <textarea id="assignmentDescription" placeholder="Assignment description" required></textarea>
+
+                        <label for="assignmentDeadline">Deadline</label>
+                        <input type="date" id="assignmentDeadline" required>
+
+                        <button type="submit">Create Assignment</button>
+                    </form>
+                </div>
+
+                <h2>All Assignments</h2>
+                <div id="assignmentList"></div>
+            </section>
+
+            <section id="profile" class="section hidden">
+                <h1>My Profile</h1>
+
+                <div class="details-card">
+                    <p><strong>Name:</strong> <span id="profileName"></span></p>
+                    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                </div>
+            </section>
+
+            <p id="appMessage" class="message"></p>
+
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

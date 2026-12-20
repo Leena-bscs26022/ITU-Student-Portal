@@ -1,0 +1,294 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #222;
+}
+
+.hidden {
+    display: none !important;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 5%;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+nav {
+    background: white;
+    padding: 12px 5%;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #ddd;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.nav-btn {
+    background: transparent;
+    color: #333;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #e8efff;
+    color: #1d4ed8;
+}
+
+.logout-btn {
+    background: #dc2626;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.section h1 {
+    margin-bottom: 8px;
+    color: #172554;
+}
+
+.section h2 {
+    margin: 25px 0 15px;
+    color: #172554;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 22px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.stat-card,
+.form-card,
+.details-card,
+.course-card,
+.assignment-card {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.stat-card p {
+    color: #666;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.course-card h3 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    margin-bottom: 9px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.course-card button {
+    margin-top: 8px;
+}
+
+.form-card {
+    margin: 25px 0;
+}
+
+.form-card h2 {
+    margin-top: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+label {
+    color: #444;
+    font-size: 14px;
+}
+
+form button {
+    align-self: flex-start;
+}
+
+.assignment-card {
+    margin-bottom: 15px;
+}
+
+.assignment-card h3 {
+    color: #172554;
+    margin-bottom: 9px;
+}
+
+.assignment-card p {
+    margin: 7px 0;
+    color: #555;
+}
+
+.completed {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.pending {
+    color: #b45309;
+    font-weight: bold;
+}
+
+.details-card {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.details-card button {
+    margin-top: 12px;
+}
+
+.message {
+    margin-top: 15px;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.auth-box h1 {
+    color: #172554;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.auth-box h2 {
+    margin: 25px 0 15px;
+}
+
+.auth-box .subtitle {
+    text-align: center;
+}
+
+.auth-box p {
+    margin-top: 17px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-box a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.auth-box a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 4px;
+    }
+
+    .nav-btn {
+        padding: 10px;
+    }
+
+    main {
+        width: 92%;
+    }
+}
